@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A small task manager demo with filters, priorities, and browser storage." />
+  <meta name="theme-color" content="#f4f5f8" />
+  <title>TaskFlow — Simple task manager</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a class="brand" href="/portfolio/index.html#projects"><span class="brand__mark">T</span> TaskFlow</a>
+      <a class="back-link" href="/portfolio/index.html#projects">← Back to portfolio</a>
+    </div>
+  </header>
+  <main class="app-main">
+    <section class="page-intro">
+      <p class="eyebrow">A little more focus</p>
+      <h1 class="page-title">Make room for what matters.</h1>
+      <p class="page-description">Add tasks, set a priority, and keep track of what’s done. Tasks are saved in this browser on this device.</p>
+    </section>
+    <section class="surface" aria-labelledby="task-title">
+      <div class="surface__header">
+        <div><h2 class="surface__title" id="task-title">Your tasks</h2><p class="surface__hint" id="task-count">0 tasks</p></div>
+        <button class="text-link" id="clear-completed" type="button">Clear completed</button>
+      </div>
+      <form class="task-form" id="task-form">
+        <div class="field"><label for="task-input">Task</label><input id="task-input" name="task" maxlength="120" placeholder="What needs doing?" required /></div>
+        <div class="field"><label for="task-priority">Priority</label><select id="task-priority" name="priority"><option value="Normal">Normal</option><option value="High">High</option><option value="Low">Low</option></select></div>
+        <button class="button" type="submit">Add task</button>
+      </form>
+      <div class="filter-list" role="group" aria-label="Filter tasks">
+        <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Active</button>
+        <button class="filter-button" type="button" data-filter="done" aria-pressed="false">Completed</button>
+      </div>
+      <ul class="task-list" id="task-list" aria-live="polite"></ul>
+      <p class="status-message" id="task-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer class="app-footer">TaskFlow · Your tasks stay in your browser and are not sent to a server.</footer>
+</body>
+</html>
